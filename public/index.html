@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReconX | Advanced Web Scanner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ReconX | Web Scanner</title>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         :root {
             --bg: #050508;
-            --panel: rgba(20, 20, 30, 0.6);
+            --panel: rgba(20, 20, 30, 0.85);
             --border: rgba(255, 255, 255, 0.08);
             --text: #e2e2e8;
             --muted: #8b8b9e;
@@ -20,7 +21,7 @@
             --success: #00e676;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
             background-color: var(--bg);
@@ -30,58 +31,62 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 40px 20px;
+            padding: 20px 15px;
             background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.04), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(0, 102, 255, 0.04), transparent 25%);
+                radial-gradient(circle at 10% 10%, rgba(0, 255, 204, 0.05), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(0, 102, 255, 0.05), transparent 40%);
+            background-attachment: fixed;
         }
 
         /* Header */
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
+            margin-top: 10px;
             animation: fadeInDown 0.8s ease;
         }
 
         .header h1 {
-            font-size: 32px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .header h1 i { color: var(--accent); text-shadow: 0 0 20px var(--accent-glow); }
+        .header h1 i { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
 
         .header p {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 11px;
             font-family: 'Fira Code', monospace;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         /* Main Container */
         .container {
             width: 100%;
-            max-width: 1000px;
+            max-width: 600px; /* Mobile First */
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
         }
 
         /* Search Box */
         .search-container {
             background: var(--panel);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 10px;
+            border-radius: 12px;
+            padding: 12px;
             display: flex;
-            gap: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
             transition: all 0.3s ease;
         }
 
@@ -90,10 +95,18 @@
             box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .search-container i {
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 0 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .input-wrapper i {
             color: var(--muted);
-            font-size: 18px;
-            padding: 15px 0 15px 20px;
+            font-size: 16px;
         }
 
         input {
@@ -102,37 +115,39 @@
             border: none;
             outline: none;
             color: #fff;
-            font-size: 16px;
+            font-size: 15px;
             font-family: 'Fira Code', monospace;
             padding: 15px 10px;
+            width: 100%;
         }
 
-        input::placeholder { color: #444; }
+        input::placeholder { color: #444; font-size: 14px; }
 
         button {
             background: var(--accent);
             color: #000;
             border: none;
-            border-radius: 10px;
-            padding: 0 30px;
-            font-weight: 700;
-            font-size: 14px;
+            border-radius: 8px;
+            padding: 16px;
+            font-weight: 800;
+            font-size: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            width: 100%;
+            letter-spacing: 0.5px;
         }
 
-        button:hover {
-            background: #00e6b8;
-            box-shadow: 0 0 20px var(--accent-glow);
+        button:active {
+            transform: scale(0.98);
         }
 
         button:disabled {
-            opacity: 0.5;
+            opacity: 0.6;
             cursor: not-allowed;
-            box-shadow: none;
         }
 
         /* Scanner Loading Animation */
@@ -140,16 +155,18 @@
             display: none;
             background: var(--panel);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
+            border-radius: 12px;
+            padding: 20px;
             font-family: 'Fira Code', monospace;
             color: var(--accent);
             text-align: left;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-size: 12px;
+            line-height: 1.8;
         }
 
         .scanner-line {
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             opacity: 0;
             animation: typeLine 0.3s forwards;
         }
@@ -160,41 +177,38 @@
         .scanner-line:nth-child(4) { animation-delay: 2.0s; }
         .scanner-line:nth-child(5) { animation-delay: 2.6s; }
 
-        .scanner-line .dot { color: var(--muted); margin-right: 10px; }
+        .scanner-line .dot { color: var(--muted); margin-right: 8px; }
 
         /* Results Grid */
         .results {
             display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            grid-template-columns: 1fr;
+            gap: 15px;
             animation: fadeIn 0.5s ease;
         }
 
         .card {
             background: var(--panel);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
-        .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
-
-        .card.full { grid-column: span 2; }
-
         .card h3 {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--muted);
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 15px;
+            padding-bottom: 12px;
+            font-weight: 600;
         }
 
         .card h3 i { color: var(--accent); }
@@ -202,78 +216,98 @@
         /* Data Rows */
         .data-row {
             display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px 0;
             border-bottom: 1px dashed rgba(255,255,255,0.05);
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        .data-row:last-child { border-bottom: none; }
-        .data-label { color: var(--muted); font-family: 'Fira Code', monospace; }
-        .data-value { color: #fff; font-weight: 600; text-align: right; word-break: break-all; max-width: 60%; }
+        .data-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .data-label { color: var(--muted); font-family: 'Fira Code', monospace; font-size: 12px; }
+        .data-value { color: #fff; font-weight: 600; word-break: break-all; line-height: 1.4; }
 
         /* Badges */
         .badge {
-            padding: 4px 10px;
-            border-radius: 6px;
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
             font-size: 11px;
             font-family: 'Fira Code', monospace;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            margin: 2px;
         }
         .badge.success { background: rgba(0, 230, 118, 0.15); color: var(--success); border: 1px solid rgba(0, 230, 118, 0.3); }
         .badge.danger { background: rgba(255, 59, 92, 0.15); color: var(--danger); border: 1px solid rgba(255, 59, 92, 0.3); }
-        .badge.warning { background: rgba(255, 176, 32, 0.15); color: var(--warning); border: 1px solid rgba(255, 176, 32, 0.3); }
-
+        
         /* Lists */
         .list-item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             padding: 10px;
-            background: rgba(0,0,0,0.2);
-            border-radius: 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
             margin-bottom: 8px;
             font-family: 'Fira Code', monospace;
-            font-size: 12px;
+            font-size: 11px;
             border: 1px solid transparent;
+            word-break: break-all;
         }
-        .list-item:hover { border-color: rgba(255,255,255,0.1); }
-        .list-item i { color: var(--accent); font-size: 12px; }
+        .list-item i { color: var(--accent); font-size: 12px; margin-top: 2px; }
 
         /* Code Viewer */
         .code-viewer {
             background: #000;
-            border-radius: 10px;
-            padding: 20px;
+            border-radius: 8px;
+            padding: 15px;
             overflow-x: auto;
             border: 1px solid #222;
             font-family: 'Fira Code', monospace;
-            font-size: 13px;
+            font-size: 11px;
             color: #a9b7c6;
-            line-height: 1.6;
-            max-height: 300px;
+            line-height: 1.5;
+            max-height: 250px;
             overflow-y: auto;
+            white-space: pre-wrap;
         }
 
         /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
 
         /* Animations */
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes typeLine { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 
-        @media (max-width: 768px) {
-            .results { grid-template-columns: 1fr; }
-            .card.full { grid-column: span 1; }
-            .search-container { flex-direction: column; padding: 15px; }
-            .search-container i { padding: 10px 0 0 5px; }
-            input { padding: 10px 5px; }
-            button { padding: 15px; justify-content: center; }
+        /* Desktop Responsive */
+        @media (min-width: 768px) {
+            body { padding: 40px 20px; }
+            .header h1 { font-size: 32px; }
+            .header p { font-size: 13px; }
+            .container { max-width: 900px; }
+            
+            .search-container {
+                flex-direction: row;
+                padding: 10px 10px 10px 15px;
+                align-items: center;
+            }
+            .input-wrapper {
+                flex: 1;
+                background: transparent;
+                border: none;
+            }
+            input { padding: 15px 10px; font-size: 16px; }
+            button { width: auto; padding: 15px 30px; }
+            
+            .results { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .card.full { grid-column: span 2; }
+            .card { padding: 25px; }
+            
+            .data-row { flex-direction: row; justify-content: space-between; align-items: center; }
+            .data-value { text-align: right; max-width: 60%; }
         }
     </style>
 </head>
@@ -281,26 +315,29 @@
 
     <div class="header">
         <h1><i class="fas fa-bug"></i> ReconX Scanner</h1>
-        <p>Advanced Web Structure & Security Analyzer</p>
+        <p>Advanced Web Structure & Security</p>
     </div>
 
     <div class="container">
+        
         <!-- Search Box -->
         <div class="search-container">
-            <i class="fas fa-globe"></i>
-            <input type="text" id="urlInput" placeholder="https://target-website.com" autocomplete="off" spellcheck="false">
+            <div class="input-wrapper">
+                <i class="fas fa-globe"></i>
+                <input type="url" id="urlInput" placeholder="https://example.com" autocomplete="off" spellcheck="false" autocapitalize="none">
+            </div>
             <button id="scanBtn">
-                <i class="fas fa-crosshairs"></i> SCAN TARGET
+                <i class="fas fa-crosshairs"></i> SCAN
             </button>
         </div>
 
         <!-- Loading Terminal -->
         <div class="scanner-loading" id="loader">
-            <div class="scanner-line"><span class="dot">></span> Initializing ReconX Engine...</div>
-            <div class="scanner-line"><span class="dot">></span> Bypassing basic filters...</div>
-            <div class="scanner-line"><span class="dot">></span> Fetching HTML Structure...</div>
-            <div class="scanner-line"><span class="dot">></span> Analyzing Security Headers...</div>
-            <div class="scanner-line"><span class="dot">></span> Extracting Technologies... <span style="color:#fff">Please wait.</span></div>
+            <div class="scanner-line"><span class="dot">></span> Initializing Engine...</div>
+            <div class="scanner-line"><span class="dot">></span> Bypassing Filters...</div>
+            <div class="scanner-line"><span class="dot">></span> Fetching HTML...</div>
+            <div class="scanner-line"><span class="dot">></span> Analyzing Security...</div>
+            <div class="scanner-line"><span class="dot">></span> Extracting Data... <span style="color:#fff">Wait.</span></div>
         </div>
 
         <!-- Results Area -->
@@ -314,7 +351,7 @@
                     <span class="data-value" id="rTitle">-</span>
                 </div>
                 <div class="data-row">
-                    <span class="data-label">Server IP</span>
+                    <span class="data-label">Server</span>
                     <span class="data-value" id="rServer">-</span>
                 </div>
                 <div class="data-row">
@@ -335,13 +372,13 @@
             <!-- Links -->
             <div class="card">
                 <h3><i class="fas fa-link"></i> Discovered Links</h3>
-                <div id="rLinks" style="max-height: 250px; overflow-y: auto;"></div>
+                <div id="rLinks" style="max-height: 200px; overflow-y: auto;"></div>
             </div>
 
             <!-- Scripts & Forms -->
             <div class="card">
                 <h3><i class="fas fa-code"></i> Scripts & Forms</h3>
-                <div id="rScripts" style="max-height: 250px; overflow-y: auto;"></div>
+                <div id="rScripts" style="max-height: 200px; overflow-y: auto;"></div>
             </div>
 
             <!-- Source Code -->
@@ -373,7 +410,6 @@
             scanBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SCANNING';
 
             try {
-                // API Call to Backend
                 const response = await fetch('/api/scan', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -381,47 +417,39 @@
                 });
 
                 const data = await response.json();
-
                 if (data.error) throw new Error(data.error);
 
                 // Populate General Info
                 document.getElementById('rTitle').innerText = data.title;
                 document.getElementById('rServer').innerText = data.server;
-                document.getElementById('rTech').innerText = data.tech.length ? data.tech.join(', ') : 'None Detected';
+                document.getElementById('rTech').innerText = data.tech.length ? data.tech.join(', ') : 'None';
                 
                 // Populate Security
                 const headersEl = document.getElementById('rHeaders');
                 if (data.missingHeaders.length > 0) {
                     headersEl.innerHTML = data.missingHeaders.map(h => `<span class="badge danger">${h}</span>`).join(' ');
                 } else {
-                    headersEl.innerHTML = `<span class="badge success">All Headers Secure</span>`;
+                    headersEl.innerHTML = `<span class="badge success">Secure</span>`;
                 }
 
                 // Populate Links
                 const linksEl = document.getElementById('rLinks');
-                if(data.links.length > 0) {
-                    linksEl.innerHTML = data.links.map(l => 
-                        `<div class="list-item"><i class="fas fa-angle-right"></i> ${l}</div>`
-                    ).join('');
-                } else {
-                    linksEl.innerHTML = '<div class="data-row"><span class="data-label">No links found</span></div>';
-                }
+                linksEl.innerHTML = data.links.length > 0 
+                    ? data.links.map(l => `<div class="list-item"><i class="fas fa-angle-right"></i> ${l}</div>`).join('')
+                    : '<div class="data-label">No links found</div>';
 
-                // Populate Scripts/Forms
+                // Populate Scripts
                 const scriptsEl = document.getElementById('rScripts');
                 let scriptHtml = '';
-                
                 data.scripts.forEach(s => {
                     scriptHtml += `<div class="list-item"><i class="fab fa-js"></i> ${s}</div>`;
                 });
-                
                 data.forms.forEach(f => {
-                    scriptHtml += `<div class="list-item"><i class="fas fa-file-signature"></i> Form: ${f.method} ➔ ${f.action}</div>`;
+                    scriptHtml += `<div class="list-item"><i class="fas fa-file-signature"></i> ${f.method} ➔ ${f.action}</div>`;
                 });
-                
-                scriptsEl.innerHTML = scriptHtml || '<div class="data-row"><span class="data-label">No scripts/forms found</span></div>';
+                scriptsEl.innerHTML = scriptHtml || '<div class="data-label">No scripts/forms</div>';
 
-                // Populate Source Code
+                // Populate Source
                 document.getElementById('rSource').innerText = data.sourcePreview;
 
                 // Show Results
@@ -433,14 +461,14 @@
                 alert('❌ SCAN FAILED:\n' + error.message);
             } finally {
                 scanBtn.disabled = false;
-                scanBtn.innerHTML = '<i class="fas fa-crosshairs"></i> SCAN TARGET';
+                scanBtn.innerHTML = '<i class="fas fa-crosshairs"></i> SCAN';
             }
         });
 
-        // Press Enter to scan
+        // Enter key support
         urlInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') scanBtn.click();
         });
     </script>
 </body>
-</html>
+                    </html>
